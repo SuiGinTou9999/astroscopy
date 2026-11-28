@@ -1,0 +1,24 @@
+package traddegree;
+
+import java.lang.Math.*;
+
+public class SexigesimalDegree {
+  public int degree, arcminute, arcsecond;
+
+  public String toPretty() {
+    return this.degree + "\u00B0" + this.arcminute + "\u02B9" + this.arcsecond + "\u02BA";
+  }
+
+  public TradDegree(double degree) {
+    int inSeconds = (int) Math.round(degree * 60 * 60);
+    this.arcsecond = Math.abs(inSeconds % 60);
+    this.arcminute = Math.abs((inSeconds / 60) % 60);
+    this.degree = (inSeconds / 60) / 60;
+  }
+
+  public TradDegree(int degree, int arcminute, int arcsecond) {
+    this.degree = degree;
+    this.arcminute = arcminute;
+    this.arcsecond = arcsecond;
+  }
+}
